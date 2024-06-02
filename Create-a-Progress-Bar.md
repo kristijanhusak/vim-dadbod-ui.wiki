@@ -42,11 +42,17 @@ By default, upon executing a query vim-dadbod-ui will display a progress bar tha
           else
             let content = ' '.s:progress_icons[a:progress.icon_counter].' Execute query --- '.formattedminutes.' minute '.seconds.' seconds '
           endif
-        else
+        elseif formattedminutes < 10
           if seconds < 10
             let content = ' '.s:progress_icons[a:progress.icon_counter].' Execute query --- '.formattedminutes.' minutes '.seconds.' seconds '
           else
             let content = ' '.s:progress_icons[a:progress.icon_counter].' Execute query -- '.formattedminutes.' minutes '.seconds.' seconds '
+          endif
+        else
+          if seconds < 10
+            let content = ' '.s:progress_icons[a:progress.icon_counter].' Execute query -- '.formattedminutes.' minutes '.seconds.' seconds '
+          else
+            let content = ' '.s:progress_icons[a:progress.icon_counter].' Execute query - '.formattedminutes.' minutes '.seconds.' seconds '
           endif
         endif
       else
